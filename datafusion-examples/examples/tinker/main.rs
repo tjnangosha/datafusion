@@ -14,7 +14,7 @@ enum ExampleKind {
 }
 
 impl ExampleKind {
-    const EXAMPLE_NAME: &str = "rls";
+    const EXAMPLE_NAME: &str = "tinker";
 
     fn runnable() -> impl Iterator<Item = ExampleKind> {
         ExampleKind::iter().filter(|v| !matches!(v, ExampleKind::All))
