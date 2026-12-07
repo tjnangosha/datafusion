@@ -1,4 +1,5 @@
-mod rls_column_masking;
+mod rls;
+mod sql_over_s3;
 
 use datafusion::error::{DataFusionError, Result};
 use strum::{IntoEnumIterator, VariantNames};
@@ -8,7 +9,8 @@ use strum_macros::{Display, EnumIter, EnumString, VariantNames};
 #[strum(serialize_all = "snake_case")]
 enum ExampleKind {
     All,
-    RlsColumnMasking
+    Rls,
+    SqlOverS3
 }
 
 impl ExampleKind {
@@ -26,7 +28,8 @@ impl ExampleKind {
                     Box::pin(example.run()).await?;
                 }
             }
-            ExampleKind::RlsColumnMasking => rls_column_masking::rls_column_masking().await?,
+            ExampleKind::Rls => rls::rls().await?,
+            ExampleKind::SqlOverS3 => sql_over_s3::sql_over_s3().await?
         }
         Ok(())
     }

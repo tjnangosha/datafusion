@@ -18,7 +18,7 @@ use arrow::record_batch::RecordBatch;
 use datafusion::error::{DataFusionError, Result};
 use datafusion::prelude::*;
 
-pub async fn rls_column_masking() -> Result<()> {
+pub async fn rls() -> Result<()> {
     let base = SessionContext::new();
     base.register_batch("customers", customers())?;
     base.register_batch("orders", orders())?;
